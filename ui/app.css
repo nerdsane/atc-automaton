@@ -1,0 +1,822 @@
+.atc-canvas {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  background: #fafafa;
+  color: #1f1f1f;
+  font-family: "Deck Roboto", Roboto, -apple-system, Arial, sans-serif;
+  padding: 58px 58px 28px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow: hidden;
+  user-select: text;
+}
+.atc-canvas * { box-sizing: border-box; }
+
+.atc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+}
+.atc-h1 {
+  font: 700 30px/1.15 "Deck Roboto", Roboto, sans-serif;
+  letter-spacing: -0.015em;
+  color: #1f1f1f;
+  margin: 0;
+}
+.atc-h2 {
+  font: 700 17px/1.25 "Deck Roboto", Roboto, sans-serif;
+  color: #1f1f1f;
+  margin: 0;
+}
+.atc-sub {
+  font: 400 13px/1.35 "Deck Roboto", Roboto, sans-serif;
+  color: #6b6b6b;
+  margin: 0;
+}
+.atc-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.atc-card-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.atc-note {
+  margin: auto 0 0;
+  font: 400 13.5px/1.45 "Deck Roboto", Roboto, sans-serif;
+  color: #4a4a4a;
+}
+.atc-section-label {
+  font: 600 12.5px/1.2 "Deck Roboto", Roboto, sans-serif;
+  color: #6b6b6b;
+}
+.atc-mono { font-family: "Deck Roboto Mono", "Roboto Mono", Menlo, monospace; }
+
+.atc-foot {
+  margin-top: auto;
+  font: 400 11.5px/1.3 "Deck Roboto", sans-serif;
+  color: #6b6b6b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.atc-cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; flex: 1; min-height: 0; }
+.atc-cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; flex: 1; min-height: 0; }
+.atc-panel-sm { padding: 14px 15px; gap: 10px; }
+.atc-rule-pill-sm { padding: 7px 10px; font-size: 12.5px; line-height: 1.32; }
+.atc-note-sm { font-size: 12.5px; line-height: 1.4; }
+.atc-cols-live { display: grid; grid-template-columns: 500px 1fr; gap: 18px; flex: 1; min-height: 0; }
+.atc-canvas-live { padding: 34px 48px 20px; gap: 12px; }
+.atc-live-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #4a4a4a;
+  padding: 4px 10px;
+  border: 1px solid #d6d6d6;
+  border-radius: 4px;
+  background: #ffffff;
+}
+.atc-live-dot-ink {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #111111;
+}
+@keyframes atcPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.atc-live-pulse { animation: atcPulse 1.8s ease-in-out infinite; }
+
+/* Pure Grisaille cards matching Sesh's quiet elevated white roundRects */
+.atc-panel {
+  border: 1px solid #d6d6d6;
+  border-radius: 7px;
+  background: #ffffff;
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.05);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-height: 0;
+}
+
+.atc-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 3px;
+  font: 500 11.5px/1.25 "Deck Roboto", Roboto, sans-serif;
+  border: 1px solid #d6d6d6;
+  background: #fafafa;
+  color: #1f1f1f;
+}
+.atc-tag-ink {
+  background: #1f1f1f;
+  border-color: #1f1f1f;
+  color: #ffffff;
+}
+.atc-tag-muted {
+  background: #ededed;
+  border-color: #d6d6d6;
+  color: #1f1f1f;
+}
+.atc-tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.atc-big { display: flex; align-items: baseline; gap: 12px; }
+.atc-big strong { font: 700 40px/1 "Deck Roboto", sans-serif; letter-spacing: -0.03em; color: #111111; }
+.atc-big span { font: 400 15px/1.35 "Deck Roboto", sans-serif; color: #4a4a4a; }
+
+.atc-code {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 4px;
+  border: 1px solid #d6d6d6;
+  background: #fafafa;
+  font: 400 12.5px/1.5 "Deck Roboto Mono", "Roboto Mono", Menlo, monospace;
+  color: #1f1f1f;
+  white-space: pre;
+  overflow: hidden;
+}
+.atc-hl {
+  background: #ededed;
+  color: #111111;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+.atc-mini-table { width: 100%; border-collapse: collapse; font: 400 13px/1.4 "Deck Roboto Mono", monospace; }
+.atc-mini-table th, .atc-mini-table td { padding: 7px 0; border-top: 1px solid #ededed; text-align: left; color: #1f1f1f; }
+.atc-mini-table thead th { border-top: 0; font-size: 11px; color: #6b6b6b; text-transform: uppercase; letter-spacing: 0.05em; }
+.atc-mini-table td:last-child, .atc-mini-table th:last-child { text-align: right; color: #6b6b6b; }
+
+.atc-svg-card {
+  border: 1px solid #d6d6d6;
+  border-radius: 4px;
+  background: #fafafa;
+  padding: 10px 12px 6px;
+}
+
+.atc-strip3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.atc-strip-box {
+  border: 1px solid #d6d6d6;
+  border-radius: 6px;
+  padding: 11px 14px;
+  background: #ffffff;
+}
+.atc-strip-box strong { display: block; font: 700 13px/1.3 "Deck Roboto", sans-serif; color: #1f1f1f; margin-bottom: 3px; }
+.atc-strip-box span { display: block; font: 400 12.5px/1.35 "Deck Roboto", sans-serif; color: #6b6b6b; }
+
+/* Frame 22: Live Native Sydney ATC Slide (Grisaille chrome + smooth animated radar) */
+.atc-radar-box {
+  background: #111111;
+  border-radius: 7px;
+  border: 1px solid #1f1f1f;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #ededed;
+  min-height: 0;
+}
+.atc-radar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 500 11px/1 "Deck Roboto Mono", monospace;
+  color: #bdbdbd;
+}
+.atc-live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #ffffff; margin-right: 6px; }
+.atc-radar-svg { width: 100%; flex: 1; min-height: 0; display: block; }
+.atc-radar-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid #262626;
+}
+.atc-zoom-group { display: inline-flex; gap: 4px; }
+.atc-zoom-btn {
+  padding: 3px 8px;
+  border-radius: 3px;
+  border: 1px solid #3a3a3a;
+  background: transparent;
+  color: #bdbdbd;
+  font: 500 10.5px/1.2 "Deck Roboto Mono", monospace;
+  cursor: pointer;
+}
+.atc-zoom-btn:hover { border-color: #6b6b6b; color: #ffffff; }
+.atc-zoom-active { background: #ffffff; color: #111111; border-color: #ffffff; font-weight: 700; }
+.atc-radar-sel {
+  font-size: 10.5px;
+  color: #d6d6d6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.atc-tower-col { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.atc-sys-strip { display: grid; grid-template-columns: 1fr 1.35fr 1fr; gap: 8px; }
+.atc-sys-box {
+  border: 1px solid #d6d6d6;
+  border-radius: 6px;
+  padding: 8px 10px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+}
+.atc-sys-top { display: flex; justify-content: space-between; align-items: center; gap: 4px 6px; flex-wrap: wrap; }
+.atc-sys-lbl { font: 700 11px/1.2 "Deck Roboto", sans-serif; color: #1f1f1f; white-space: nowrap; }
+.atc-sys-meta { font: 400 11.5px/1.3 "Deck Roboto", sans-serif; color: #6b6b6b; }
+.atc-ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.atc-cmd-card {
+  border: 1px solid #d6d6d6;
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.atc-cmd-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+.atc-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.atc-btn {
+  padding: 5px 9px;
+  border-radius: 4px;
+  border: 1px solid #1f1f1f;
+  background: #ffffff;
+  color: #1f1f1f;
+  font: 600 11.5px/1.15 "Deck Roboto", sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.atc-btn:hover { background: #ededed; }
+.atc-btn-ink { background: #111111; color: #ffffff; border-color: #111111; }
+.atc-btn-ink:hover { background: #2c2c2c; }
+.atc-btn:disabled { background: #f2f2f2; color: #525252; border-color: #c2c2c2; cursor: wait; }
+.atc-btn-ink:disabled { background: #4a4a4a; color: #ffffff; border-color: #4a4a4a; cursor: wait; }
+
+.atc-feed-list { display: flex; flex-direction: column; gap: 6px; overflow: hidden; flex: 1; min-height: 0; }
+.atc-feed-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.atc-tab-group { display: inline-flex; gap: 4px; }
+.atc-tab-btn {
+  padding: 3px 8px;
+  border-radius: 3px;
+  border: 1px solid #d6d6d6;
+  background: #ffffff;
+  color: #6b6b6b;
+  font: 500 11px/1.2 "Deck Roboto", sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.atc-tab-active { background: #1f1f1f; color: #ffffff; border-color: #1f1f1f; }
+.atc-verdict {
+  border: 1px solid #d6d6d6;
+  border-radius: 5px;
+  padding: 7px 10px;
+  background: #ffffff;
+  font: 400 11.5px/1.3 "Deck Roboto", sans-serif;
+  color: #4a4a4a;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.atc-verdict-click { cursor: pointer; }
+.atc-verdict-click:hover { background: #fafafa; border-color: #9e9e9e; }
+.atc-verdict-sel { border-color: #111111; background: #fafafa; }
+.atc-verdict-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font: 600 11.5px/1.2 "Deck Roboto Mono", monospace;
+  color: #1f1f1f;
+}
+.atc-verdict-title { display: inline-flex; align-items: center; gap: 6px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.atc-verdict-role {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: #ededed;
+  color: #1f1f1f;
+  font: 700 10px/1.2 "Deck Roboto Mono", monospace;
+  flex-shrink: 0;
+}
+
+/* Frame 28: Verification table (matches Sesh's Frame 21 Grisaille table) */
+.atc-ver-table { width: 100%; border-collapse: collapse; flex: 1; }
+.atc-ver-table th {
+  text-align: left;
+  font: 500 12px/1.2 "Deck Roboto Mono", monospace;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #6b6b6b;
+  padding: 8px 10px;
+  border-bottom: 1.5px solid #1f1f1f;
+}
+.atc-ver-table td {
+  padding: 13px 10px;
+  border-bottom: 1px solid #d6d6d6;
+  vertical-align: middle;
+  font: 400 14.5px/1.4 "Deck Roboto", sans-serif;
+  color: #1f1f1f;
+}
+.atc-ver-table td strong { font-weight: 700; color: #111111; }
+.atc-mode {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 13px/1 "Deck Roboto Mono", monospace;
+  color: #ffffff;
+  background: #111111;
+  margin-right: 6px;
+}
+.atc-mode-light { background: #6b6b6b; }
+
+.atc-canvas-tight { padding: 52px 58px 26px; gap: 15px; }
+.atc-ver-table-compact { flex: 0 0 auto; }
+.atc-ver-table-compact th { padding: 6px 8px; font-size: 11px; }
+.atc-ver-table-compact td { padding: 8px 8px; font-size: 13px; line-height: 1.35; }
+.atc-ver-table-compact .atc-mode { width: 22px; height: 22px; font-size: 11.5px; margin-right: 5px; }
+
+.atc-lean-box {
+  border: 1px solid #d6d6d6;
+  border-radius: 7px;
+  background: #ffffff;
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.05);
+  padding: 11px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.atc-lean-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.atc-lean-pre {
+  margin: 0;
+  padding: 8px 11px;
+  border-radius: 4px;
+  border: 1px solid #d6d6d6;
+  background: #fafafa;
+  font: 400 10.5px/1.38 "Deck Roboto Mono", "Roboto Mono", Menlo, monospace;
+  color: #1f1f1f;
+  white-space: pre;
+  overflow: hidden;
+}
+
+/* Frame 11: Demo 1 setup + live Vercel app showcase */
+.atc-cols-setup {
+  display: grid;
+  grid-template-columns: 676px 1fr;
+  gap: 24px;
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+}
+.atc-shot-card {
+  border: 1px solid #d6d6d6;
+  border-radius: 7px;
+  background: #ffffff;
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.05);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.atc-shot-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 14px;
+  border-bottom: 1px solid #ededed;
+  background: #fafafa;
+}
+.atc-shot-link {
+  font: 500 12px/1.2 "Deck Roboto", Roboto, sans-serif;
+  color: #1f1f1f;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.atc-shot-frame {
+  flex: 1;
+  min-height: 0;
+  background: #ffffff;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+.atc-shot-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+.atc-setup-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+.atc-setup-card {
+  border: 1px solid #d6d6d6;
+  border-radius: 7px;
+  background: #ffffff;
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.05);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  justify-content: center;
+}
+.atc-setup-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.atc-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #1f1f1f;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 12.5px/1 "Deck Roboto Mono", monospace;
+  flex-shrink: 0;
+}
+.atc-body {
+  margin: 0;
+  font: 400 14px/1.48 "Deck Roboto", Roboto, sans-serif;
+  color: #4a4a4a;
+}
+
+/* Frame 27: Symmetric visual failure diagrams */
+.atc-rule-pill {
+  padding: 9px 12px;
+  border-radius: 5px;
+  border: 1px solid #d6d6d6;
+  background: #fafafa;
+  font: 400 13.5px/1.38 "Deck Roboto", Roboto, sans-serif;
+  color: #1f1f1f;
+}
+.atc-rule-pill strong { font-weight: 700; color: #111111; }
+.atc-diagram-card {
+  border: 1px solid #d6d6d6;
+  border-radius: 6px;
+  background: #fafafa;
+  padding: 10px 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-height: 0;
+}
+.atc-diagram-cap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font: 500 12px/1.2 "Deck Roboto", Roboto, sans-serif;
+  color: #6b6b6b;
+}
+.atc-diagram-svg {
+  width: 100%;
+  flex: 1;
+  display: block;
+}
+
+/* Frame 21 (/s/14/1): Demo 2 Sydney Architecture mirroring Slide 10 part 1 */
+.atc-arch-grid {
+  display: grid;
+  grid-template-columns: 816px 1fr;
+  gap: 22px;
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+}
+.atc-arch-flow {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 0;
+}
+.atc-tier-card {
+  border: 1px solid #d6d6d6;
+  border-radius: 7px;
+  background: #ffffff;
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.05);
+  padding: 13px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.atc-tier-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.atc-tier-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.atc-node {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 5px;
+  border: 1px solid #d6d6d6;
+  background: #fafafa;
+  font: 500 12.5px/1.3 "Deck Roboto", Roboto, sans-serif;
+  color: #1f1f1f;
+}
+.atc-node-dashed {
+  flex: 0 0 auto;
+  border-style: dashed;
+  background: #ffffff;
+  color: #4a4a4a;
+}
+.atc-mode-sm {
+  width: 22px;
+  height: 22px;
+  font-size: 11.5px;
+  margin-right: 0;
+  flex-shrink: 0;
+}
+.atc-arrow {
+  font: 600 15px/1 "Deck Roboto", sans-serif;
+  color: #6b6b6b;
+  flex-shrink: 0;
+}
+.atc-tier-sub {
+  margin: 0;
+  font: 400 12.5px/1.4 "Deck Roboto", Roboto, sans-serif;
+  color: #6b6b6b;
+}
+.atc-tier-sub code {
+  font-family: "Deck Roboto Mono", monospace;
+  font-size: 11.5px;
+  color: #1f1f1f;
+}
+.atc-tier-conn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 28px;
+}
+.atc-tier-conn-dual {
+  justify-content: space-between;
+}
+.atc-conn-label {
+  font: 500 11.5px/1.2 "Deck Roboto Mono", monospace;
+  color: #4a4a4a;
+  background: #ededed;
+  padding: 3px 10px;
+  border-radius: 3px;
+}
+.atc-agents4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.atc-agent-node {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 11px;
+  border-radius: 5px;
+  border: 1px solid #d6d6d6;
+  background: #fafafa;
+}
+.atc-agent-node strong {
+  display: block;
+  font: 700 13px/1.15 "Deck Roboto Mono", monospace;
+  color: #111111;
+}
+.atc-agent-node div span {
+  display: block;
+  font: 400 11.5px/1.2 "Deck Roboto", sans-serif;
+  color: #6b6b6b;
+}
+.atc-receipts {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.atc-receipt-pill {
+  padding: 6px 10px;
+  border-radius: 5px;
+  border: 1px solid #1f1f1f;
+  background: #ffffff;
+  font: 400 12px/1.25 "Deck Roboto", sans-serif;
+  color: #4a4a4a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.atc-receipt-pill strong {
+  font: 700 12.5px/1.2 "Deck Roboto", sans-serif;
+  color: #111111;
+}
+.atc-arch-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+}
+.atc-q-card {
+  border: 1px solid #d6d6d6;
+  border-radius: 7px;
+  background: #ffffff;
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.05);
+  padding: 15px 17px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  justify-content: center;
+}
+.atc-q-card strong { color: #111111; }
+
+/* Frame 23 (/s/14/3): Three proved Quint rules showcase */
+.atc-rules-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+}
+.atc-rule-row {
+  display: grid;
+  grid-template-columns: 430px 1fr;
+  gap: 18px;
+  flex: 1;
+  min-height: 0;
+  border: 1px solid #d6d6d6;
+  border-radius: 7px;
+  background: #ffffff;
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.05);
+  padding: 16px 20px;
+  align-items: center;
+}
+.atc-rule-desc {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.atc-rule-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.atc-rule-code {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 5px;
+  border: 1px solid #d6d6d6;
+  background: #fafafa;
+  font: 400 13.5px/1.52 "Deck Roboto Mono", "Roboto Mono", Menlo, monospace;
+  color: #111111;
+  white-space: pre;
+  overflow: hidden;
+}
+
+.atc-h1-editable {
+  cursor: text;
+  border-radius: 4px;
+}
+.atc-h1-editable:hover {
+  outline: 1.5px dashed rgb(17 17 17 / 0.45);
+  outline-offset: 4px;
+}
+.atc-h1-input {
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  outline: 2.5px solid #111111;
+  outline-offset: 4px;
+  border-radius: 4px;
+  caret-color: #111111;
+}
+
+
+/* Standalone full-viewport responsive shell (matches Sesh's slides Grisaille aesthetic) */
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fafafa;
+  color: #1f1f1f;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.atc-standalone-shell {
+  min-height: 100vh;
+  background: #fafafa;
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+.atc-standalone-shell .atc-canvas {
+  width: 100%;
+  max-width: 1248px;
+  height: auto;
+  min-height: calc(100vh - 32px);
+  padding: 20px 24px 16px;
+  background: #ffffff;
+  border: 1px solid #d6d6d6;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+.atc-standalone-shell .atc-cols-live {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.atc-standalone-shell .atc-radar-box {
+  min-height: 520px;
+}
+.atc-standalone-shell .atc-radar-svg {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  margin: 0 auto;
+}
+.atc-standalone-shell .atc-head {
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.atc-standalone-shell .atc-foot {
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding-right: 48px;
+}
+@media (max-width: 900px) {
+  .atc-standalone-shell {
+    padding: 8px;
+  }
+  .atc-standalone-shell .atc-canvas {
+    padding: 14px 12px 12px;
+    border-radius: 8px;
+  }
+  .atc-standalone-shell .atc-cols-live {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .atc-standalone-shell .atc-sys-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .atc-standalone-shell .atc-radar-box {
+    min-height: 0;
+  }
+  .atc-standalone-shell .atc-radar-controls {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .atc-standalone-shell .atc-probe-btns {
+    flex-wrap: wrap;
+  }
+  .atc-standalone-shell .atc-feed-bar {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
